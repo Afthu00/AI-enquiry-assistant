@@ -1,0 +1,15 @@
+Date: 6/5/2026
+Time: 13:29
+Phone Number: +918281188738
+Message: Test message from Python
+--------------------
+Date: 6/5/2026
+Time: 13:31
+Phone Number: +918281188738
+Message: Hello from Python
+--------------------
+Date: 6/5/2026
+Time: 13:39
+Phone Number: +918281188738
+Message: Hello afth 👋Thank you for your interest in our courses 🎓Our admission team will contact you shortly.Regards,AI Enquiry Assistant
+--------------------

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Enquiry Assistant</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #chat-container {
+            width: 420px;
+            height: 600px;
+            background: #111b21;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        #header {
+            background: #202c33;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 16px;
+            color: #e9edef;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #header span {
+            color: #00a884;
+        }
+
+        #messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .msg {
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 12px;
+            max-width: 75%;
+            line-height: 1.4;
+            animation: fadeIn 0.2s ease-in;
+        }
+
+        .user {
+            background: #005c4b;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .bot {
+            background: #202c33;
+            color: #e9edef;
+            margin-right: auto;
+        }
+
+        #input-area {
+            display: flex;
+            padding: 10px;
+            background: #202c33;
+        }
+
+        #input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        button {
+            margin-left: 8px;
+            padding: 10px 15px;
+            background: #00a884;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #008f72;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(5px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="chat-container">
+    <div id="header">
+        🎓 <span>AI Enquiry Assistant</span>
+    </div>
+
+    <div id="messages"></div>
+
+    <div id="input-area">
+        <input id="input" placeholder="Ask about courses..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function addMessage(text, className) {
+    let div = document.createElement("div");
+    div.className = "msg " + className;
+    div.innerText = text;
+
+    document.getElementById("messages").appendChild(div);
+    document.getElementById("messages").scrollTop = document.getElementById("messages").scrollHeight;
+}
+
+function sendMessage() {
+    let input = document.getElementById("input");
+    let message = input.value.trim();
+
+    if (!message) return;
+
+    addMessage(message, "user");
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: message})
+    })
+    .then(res => res.json())
+    .then(data => {
+        addMessage(data.reply, "bot");
+    });
+
+    input.value = "";
+}
+
+// Press Enter to send
+document.getElementById("input").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+
+</body>
+</html>
